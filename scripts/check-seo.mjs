@@ -4,13 +4,16 @@ const BASE = (process.env.BASE || 'http://localhost:3000').replace(/\/+$/, '');
 const EXPECTED_SITE = (process.env.EXPECTED_SITE || 'https://geoaidata.uz').replace(/\/+$/, '');
 const GROUPS = ['robots', 'sitemap', 'meta', 'jsonld', 'og'];
 const LOCALES = ['uz', 'ru', 'en'];
-const PATHS = ['', 'about', 'services', 'projects', 'technologies', 'careers', 'careers/apply', 'contact', 'privacy-policy', 'terms', 'projects/space-water-monitoring'];
-const MIN_SITEMAP_LOCS = 27;
+const SERVICE_SLUGS = ['gis-systems', 'arcgis', 'geoportals', 'web-maps', 'remote-sensing', 'web-platforms', 'mobile-gis', 'consulting'];
+const PATHS = ['', 'about', 'services', 'projects', 'technologies', 'careers', 'careers/apply', 'contact', 'privacy-policy', 'terms', 'projects/space-water-monitoring', ...SERVICE_SLUGS.map((s) => `services/${s}`)];
+const MIN_SITEMAP_LOCS = 60;
+const SERVICE_PAGE = '/uz/services/geoportals';
+const MIN_FAQ_ITEMS = 3;
 const DESC_MIN = 50;
 const DESC_MAX = 180;
 const LASTMOD_DELAY_MS = 1100;
 const FORBIDDEN = 'geoldatatech';
-const JSONLD_PAGES = ['/uz', '/ru', '/en', '/uz/projects/space-water-monitoring'];
+const JSONLD_PAGES = ['/uz', '/ru', '/en', '/uz/projects/space-water-monitoring', '/uz/services/geoportals'];
 const PROJECT_PAGE = '/uz/projects/space-water-monitoring';
 const BREADCRUMB_ITEMS = 3;
 
@@ -91,7 +94,7 @@ async function checkSitemap() {
   const list = locs(r.body);
   for (const loc of list) check(loc.startsWith(EXPECTED_SITE), 'sitemap', url, `loc not on ${EXPECTED_SITE}: ${loc}`);
   check(list.length >= MIN_SITEMAP_LOCS, 'sitemap', url, `only ${list.length} locs`);
-  for (const want of ['/uz', '/ru/services', '/en/contact']) {
+  for (const want of ['/uz', '/ru/services', '/en/contact', '/ru/services/geoportals']) {
     check(list.includes(EXPECTED_SITE + want), 'sitemap', url, `missing loc ${EXPECTED_SITE + want}`);
   }
   check(r.body.includes('hreflang="ru"'), 'sitemap', url, 'missing hreflang="ru"');
@@ -203,13 +206,30 @@ function checkProjectJsonLd(nodes, url) {
   }
 }
 
+function checkServiceJsonLd(nodes, url) {
+  const service = nodes.find((n) => hasType(n, 'Service'));
+  check(Boolean(service), 'jsonld', url, 'missing Service');
+  if (service) {
+    const providerId = String(service.provider?.['@id'] || '');
+    check(providerId.endsWith('#organization'), 'jsonld', url, `Service provider @id ${providerId}`);
+  }
+  checkProjectJsonLd(nodes, url);
+  const faq = nodes.find((n) => hasType(n, 'FAQPage'));
+  check(Boolean(faq), 'jsonld', url, 'missing FAQPage');
+  if (faq) {
+    const count = faq.mainEntity?.length ?? 0;
+    check(count >= MIN_FAQ_ITEMS, 'jsonld', url, `FAQPage has ${count} questions`);
+  }
+}
+
 async function checkJsonLd() {
   for (const url of JSONLD_PAGES) {
     const r = await getText(url, 'jsonld');
     if (!r) continue;
     check(r.status === 200, 'jsonld', url, `status ${r.status}`);
     const nodes = parseJsonLd(r.body, url);
-    if (url === PROJECT_PAGE) checkProjectJsonLd(nodes, url);
+    if (url === SERVICE_PAGE) checkServiceJsonLd(nodes, url);
+    else if (url === PROJECT_PAGE) checkProjectJsonLd(nodes, url);
     else checkHomeJsonLd(nodes, url);
   }
 }

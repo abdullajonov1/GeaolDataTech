@@ -1,14 +1,35 @@
 import type { MetadataRoute } from 'next'
 import { locales } from '@/lib/i18n'
 import { listProjects } from '@/lib/projects-store'
+import { SITE_URL, SITE_LAST_MODIFIED } from '@/lib/site-url'
 
 export const dynamic = 'force-dynamic'
 
+type Entry = MetadataRoute.Sitemap[number]
+
+const PAGES = ['', 'about', 'services', 'projects', 'technologies', 'careers', 'contact', 'privacy-policy', 'terms']
+
+const localizedUrl = (locale: string, path: string): string =>
+  `${SITE_URL}/${locale}${path ? `/${path}` : ''}`
+
+const alternatesFor = (path: string): Entry['alternates'] => ({
+  languages: {
+    ...Object.fromEntries(locales.map(locale => [locale, localizedUrl(locale, path)])),
+    'x-default': `${SITE_URL}/${path}`,
+  },
+})
+
+const entry = (locale: string, path: string, priority: number): Entry => ({
+  url: localizedUrl(locale, path),
+  lastModified: SITE_LAST_MODIFIED,
+  changeFrequency: 'monthly',
+  priority,
+  alternates: alternatesFor(path),
+})
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = 'https://geoldatatech.uz'
-  const pages = ['', 'about', 'services', 'projects', 'technologies', 'careers', 'contact', 'privacy-policy', 'terms']
   const projects = await listProjects()
-  const staticPages = locales.flatMap(locale => pages.map(page => ({ url: `${base}/${locale}${page ? '/' + page : ''}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: page ? 0.8 : 1 })))
-  const projectPages = locales.flatMap(locale => projects.map(project => ({ url: `${base}/${locale}/projects/${project.slug}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.7 })))
+  const staticPages = locales.flatMap(locale => PAGES.map(page => entry(locale, page, page ? 0.8 : 1)))
+  const projectPages = locales.flatMap(locale => projects.map(project => entry(locale, `projects/${project.slug}`, 0.7)))
   return [...staticPages, ...projectPages]
 }

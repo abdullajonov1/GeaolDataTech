@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { CareerForm } from '@/components/CareerForm'
 import { PageHero } from '@/components/PageShell'
@@ -5,7 +7,7 @@ import { listJobs } from '@/lib/admin-store'
 import { isLocale, type Locale } from '@/lib/i18n'
 import { tx } from '@/data/site'
 
-export const metadata={title:'Career Application'}
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;return pageMetadata(locale,'careers/apply')}
 export const dynamic='force-dynamic'
 
 export default async function Page({params}:{params:Promise<{locale:string}>}){

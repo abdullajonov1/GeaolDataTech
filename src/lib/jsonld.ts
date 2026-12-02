@@ -5,6 +5,17 @@ import type { Locale } from '@/lib/i18n'
 const ORG_ID = `${SITE_URL}/#organization`
 const LOGO_URL = `${SITE_URL}/images/logo.png`
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+const PRICE_RANGE = '$$'
+
+function postalAddress(locale: Locale) {
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: company.address[locale],
+    addressLocality: 'Zangiota',
+    addressRegion: 'Tashkent Region',
+    addressCountry: 'UZ',
+  }
+}
 
 export function siteJsonLd(locale: Locale) {
   const org = {
@@ -13,8 +24,10 @@ export function siteJsonLd(locale: Locale) {
     name: company.name,
     url: SITE_URL,
     logo: LOGO_URL,
+    image: LOGO_URL,
     email: company.email,
     telephone: company.phone,
+    address: postalAddress(locale),
     sameAs: [] as string[],
   }
   const website = {
@@ -34,13 +47,8 @@ export function siteJsonLd(locale: Locale) {
     telephone: company.phone,
     email: company.email,
     description: company.description[locale],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: company.address[locale],
-      addressLocality: 'Zangiota',
-      addressRegion: 'Tashkent Region',
-      addressCountry: 'UZ',
-    },
+    priceRange: PRICE_RANGE,
+    address: postalAddress(locale),
     geo: {
       '@type': 'GeoCoordinates',
       latitude: company.coords.lat,

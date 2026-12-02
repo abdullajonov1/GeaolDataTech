@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { PageHero, InteriorCTA } from '@/components/PageShell'
 import { ProjectsGrid } from '@/components/ProjectsGrid'
@@ -5,8 +7,7 @@ import { isLocale, type Locale } from '@/lib/i18n'
 import { listProjects } from '@/lib/projects-store'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Projects' }
-
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;return pageMetadata(locale,'projects')}
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()

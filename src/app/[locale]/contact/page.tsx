@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { Clock, Mail, MapPinned, Phone } from '@/components/icons'
 import { PageHero } from '@/components/PageShell'
@@ -6,8 +8,7 @@ import { RealMap } from '@/components/RealMap'
 import { company } from '@/data/site'
 import { isLocale, type Locale } from '@/lib/i18n'
 
-export const metadata={title:'Contact'}
-
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;return pageMetadata(locale,'contact')}
 const faq={
  uz:{
   title:'TSS / 04',

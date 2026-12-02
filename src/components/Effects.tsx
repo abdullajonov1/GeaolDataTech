@@ -1,6 +1,6 @@
 'use client'
 import { motion, useInView, useMotionValue, useSpring } from 'framer-motion'
-import { useRef, type ReactNode, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react'
 
 type RevealProps = {
   children: ReactNode
@@ -23,21 +23,47 @@ const visibleMap = {
   scale: { opacity: 1, y: 0, scale: 1 },
 }
 
+const IN_VIEW_MARGIN = '-10% 0px'
+const HIDE_TRANSITION = { duration: 0 }
+const showTransition = (delay: number) => ({
+  duration: 0.85,
+  delay,
+  ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+})
+
+function shouldArm(el: HTMLElement | null): boolean {
+  if (!el) return false
+  const isBelowFold = el.getBoundingClientRect().top > window.innerHeight
+  const prefersReduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
+  return isBelowFold && !prefersReduced
+}
+
 export function Reveal({
   children,
   className = '',
   delay = 0,
   from = 'up',
 }: RevealProps) {
-  const ref = useRef(null)
-  const seen = useInView(ref, { once: true, margin: '-10% 0px' })
+  const ref = useRef<HTMLDivElement>(null)
+  const [armed, setArmed] = useState(false)
+  const seen = useInView(ref, { once: true, margin: IN_VIEW_MARGIN })
+
+  useEffect(() => {
+    if (shouldArm(ref.current)) setArmed(true)
+  }, [])
+
+  const animate = armed ? (seen ? visibleMap[from] : initialMap[from]) : undefined
+  const transition = armed && !seen ? HIDE_TRANSITION : showTransition(delay)
+
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={initialMap[from]}
-      animate={seen ? visibleMap[from] : undefined}
-      transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={false}
+      animate={animate}
+      transition={transition}
     >
       {children}
     </motion.div>

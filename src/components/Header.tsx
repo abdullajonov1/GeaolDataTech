@@ -132,7 +132,7 @@ export function Header({locale}:{locale:Locale}){
    <div className={'mega-menu '+(mega?'show':'')} onMouseEnter={()=>setMega('services')}>
     <div className="mega-panel">
      <div className="mega-intro"><span>GEODATA / SERVICES</span><h3>{t.nav[2]}</h3><Link href={`/${activeLocale}/services`}>{t.view}<ArrowUpRight/></Link></div>
-     <div className="mega-links">{services.slice(0,6).map((item,i)=><Link href={`/${activeLocale}/services#${item.slug}`} key={item.slug}><small>0{i+1}</small><span>{tx(item.title,activeLocale)}</span><ArrowUpRight/></Link>)}</div>
+     <div className="mega-links">{services.slice(0,6).map((item,i)=><Link href={`/${activeLocale}/services/${item.slug}`} key={item.slug}><small>0{i+1}</small><span>{tx(item.title,activeLocale)}</span><ArrowUpRight/></Link>)}</div>
     </div>
    </div>
   </header>

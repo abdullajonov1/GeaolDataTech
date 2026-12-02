@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { locales } from '@/lib/i18n'
+import { serviceSlugs } from '@/data/service-pages'
 import { listProjects } from '@/lib/projects-store'
 import { SITE_URL, SITE_LAST_MODIFIED } from '@/lib/site-url'
 
@@ -31,5 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await listProjects()
   const staticPages = locales.flatMap(locale => PAGES.map(page => entry(locale, page, page ? 0.8 : 1)))
   const projectPages = locales.flatMap(locale => projects.map(project => entry(locale, `projects/${project.slug}`, 0.7)))
-  return [...staticPages, ...projectPages]
+  const servicePages = locales.flatMap(locale => serviceSlugs.map(slug => entry(locale, `services/${slug}`, 0.8)))
+  return [...staticPages, ...servicePages, ...projectPages]
 }

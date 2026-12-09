@@ -11,7 +11,7 @@ type Service = (typeof services)[number]
 const L3 = (uz: string, ru: string, en: string): Localized => ({ uz, ru, en })
 
 const CREDITS: Record<string, string> = {
-  'gis-systems': 'QGIS',
+  'gis-systems': 'ArcGIS Map Viewer',
   arcgis: 'ArcGIS Map Viewer',
   geoportals: '© OpenStreetMap',
   'web-maps': '© OpenStreetMap',
@@ -48,7 +48,7 @@ const STEPS: Record<Locale, readonly (readonly [string, string])[]> = {
   ],
 }
 
-const imageSrc = (slug: string) => `/images/services/${slug}.jpg?v=2`
+const imageSrc = (slug: string) => `/images/services/${slug}.jpg?v=3`
 const imagePosition = (slug: string) => (slug === 'arcgis' ? { objectPosition: '82% center' } : undefined)
 
 export function ServiceDetail({

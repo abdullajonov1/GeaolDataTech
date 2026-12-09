@@ -266,7 +266,7 @@ export const projects:Project[] = [
 
 
 export const technologies = {
- GIS:['ArcGIS Enterprise','ArcGIS Online','ArcGIS Pro','Experience Builder','QGIS','GeoServer','Mapbox','MapLibre','Leaflet','OpenLayers','Turf.js','Deck.gl'],
+ GIS:['ArcGIS Enterprise','ArcGIS Online','ArcGIS Pro','Experience Builder','ArcGIS Dashboards','GeoServer','Mapbox','MapLibre','Leaflet','OpenLayers','Turf.js','Deck.gl'],
  Data:['PostgreSQL','PostGIS','SQL Server','Redis','Elasticsearch'],
  Frontend:['React','Next.js','TypeScript','WebGL','Three.js'],
  Backend:['Python','Django','FastAPI','Node.js','NestJS'],

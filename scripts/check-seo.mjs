@@ -5,8 +5,8 @@ const EXPECTED_SITE = (process.env.EXPECTED_SITE || 'https://geoaidata.uz').repl
 const GROUPS = ['robots', 'sitemap', 'meta', 'jsonld', 'og'];
 const LOCALES = ['uz', 'ru', 'en'];
 const SERVICE_SLUGS = ['gis-systems', 'arcgis', 'geoportals', 'web-maps', 'remote-sensing', 'web-platforms', 'mobile-gis', 'consulting'];
-const PATHS = ['', 'about', 'services', 'projects', 'technologies', 'careers', 'careers/apply', 'contact', 'privacy-policy', 'terms', 'projects/space-water-monitoring', ...SERVICE_SLUGS.map((s) => `services/${s}`)];
-const MIN_SITEMAP_LOCS = 60;
+const PATHS = ['', 'about', 'services', 'projects', 'technologies', 'contact', 'privacy-policy', 'terms', 'projects/space-water-monitoring', ...SERVICE_SLUGS.map((s) => `services/${s}`)];
+const MIN_SITEMAP_LOCS = 54; // 8 pages + 8 services per locale, plus projects (careers hidden)
 const SERVICE_PAGE = '/uz/services/geoportals';
 const MIN_FAQ_ITEMS = 3;
 const DESC_MIN = 50;

@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { CAREERS_ENABLED } from './src/lib/features'
 
 const nextConfig: NextConfig = {
   images: { formats: ['image/avif', 'image/webp'] },
@@ -13,7 +14,12 @@ const nextConfig: NextConfig = {
       'privacy-policy',
       'terms',
     ]
+    const careersHidden = CAREERS_ENABLED ? [] : [
+      { source: '/:locale(uz|ru|en)/careers', destination: '/:locale', permanent: false },
+      { source: '/:locale(uz|ru|en)/careers/:path*', destination: '/:locale', permanent: false },
+    ]
     return [
+      ...careersHidden,
       { source: '/', destination: '/uz', permanent: false },
       ...pages.map((page) => ({
         source: `/${page}`,

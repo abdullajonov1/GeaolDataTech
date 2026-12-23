@@ -3,12 +3,13 @@ import { locales } from '@/lib/i18n'
 import { serviceSlugs } from '@/data/service-pages'
 import { listProjects } from '@/lib/projects-store'
 import { SITE_URL, SITE_LAST_MODIFIED } from '@/lib/site-url'
+import { isNavSlugVisible } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
 
 type Entry = MetadataRoute.Sitemap[number]
 
-const PAGES = ['', 'about', 'services', 'projects', 'technologies', 'careers', 'contact', 'privacy-policy', 'terms']
+const PAGES = ['', 'about', 'services', 'projects', 'technologies', 'careers', 'contact', 'privacy-policy', 'terms'].filter(isNavSlugVisible)
 
 const localizedUrl = (locale: string, path: string): string =>
   `${SITE_URL}/${locale}${path ? `/${path}` : ''}`

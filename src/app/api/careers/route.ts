@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { addApplication, saveCv, setApplicationCv } from '@/lib/admin-store'
+import { CAREERS_ENABLED } from '@/lib/features'
 
 export const runtime = 'nodejs'
 
@@ -18,6 +19,7 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(request: Request) {
+  if (!CAREERS_ENABLED) return NextResponse.json({ error: 'Not found' }, { status: 404 })
   const token = process.env.TELEGRAM_BOT_TOKEN
   const chatId = process.env.TELEGRAM_CHAT_ID
 

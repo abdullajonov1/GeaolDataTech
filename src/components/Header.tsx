@@ -8,6 +8,7 @@ import { ArrowUpRight, Check, ChevronDown, Menu, Moon, Sun, X } from 'lucide-rea
 import { Logo } from './Logo'
 import { switchThemeAnimated } from '@/lib/theme'
 import { navSlugs, services, tx, ui } from '@/data/site'
+import { isNavSlugVisible } from '@/lib/features'
 import type { Locale } from '@/lib/i18n'
 
 const languageNames:Record<Locale,string>={uz:'O‘zbekcha',ru:'Русский',en:'English'}
@@ -88,7 +89,7 @@ export function Header({locale}:{locale:Locale}){
    <button type="button" className="mobile-close" onClick={()=>setOpen(false)} aria-label={t.close}>
     <X size={22}/><span>{t.close}</span>
    </button>
-   <div className="mobile-links">{t.nav.map((label,i)=><Link key={label} onClick={()=>setOpen(false)} href={`/${activeLocale}${navSlugs[i]?'/'+navSlugs[i]:''}`}><small>0{i+1}</small><span>{label}</span><ArrowUpRight/></Link>)}</div>
+   <div className="mobile-links">{t.nav.map((label,i)=>({label,slug:navSlugs[i]})).filter(({slug})=>isNavSlugVisible(slug)).map(({label,slug},i)=><Link key={label} onClick={()=>setOpen(false)} href={`/${activeLocale}${slug?'/'+slug:''}`}><small>0{i+1}</small><span>{label}</span><ArrowUpRight/></Link>)}</div>
    <Link className="mobile-cta" onClick={()=>setOpen(false)} href={`/${activeLocale}/contact`}>{t.start}<ArrowUpRight/></Link>
   </div>,
   document.body
@@ -106,7 +107,7 @@ export function Header({locale}:{locale:Locale}){
    <div className="header-bar">
    <Logo locale={activeLocale}/>
    <nav className="desktop-nav">{t.nav.map((label,i)=>{
-    if(i===0)return null
+    if(i===0||!isNavSlugVisible(navSlugs[i]))return null
     const hasMega=i===2
     return <div key={label} onMouseEnter={()=>setMega(hasMega?'services':null)}><Link href={`/${activeLocale}/${navSlugs[i]}`}>{label}{hasMega&&<ChevronDown size={13}/>}</Link></div>
    })}</nav>

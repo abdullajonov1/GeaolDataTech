@@ -6,12 +6,13 @@ import { PageHero } from '@/components/PageShell'
 import { listJobs } from '@/lib/admin-store'
 import { isLocale, type Locale } from '@/lib/i18n'
 import { tx } from '@/data/site'
+import { CAREERS_ENABLED } from '@/lib/features'
 
-export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;return pageMetadata(locale,'careers/apply')}
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;return CAREERS_ENABLED?pageMetadata(locale,'careers/apply'):{}}
 export const dynamic='force-dynamic'
 
 export default async function Page({params}:{params:Promise<{locale:string}>}){
- const {locale}=await params;if(!isLocale(locale))notFound()
+ const {locale}=await params;if(!CAREERS_ENABLED||!isLocale(locale))notFound()
  const positions=(await listJobs(true)).map(job=>tx(job.title, locale as Locale))
  const aside=locale==='uz'
   ?'Har bir kuchli tizim tafsilot, kontekst va ta’sirga e’tibor beradigan odamlardan boshlanadi.'

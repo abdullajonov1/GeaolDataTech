@@ -1,6 +1,6 @@
 import type { Localized } from '@/data/site'
 
-export type ServiceSlug = 'gis-systems' | 'arcgis' | 'geoportals' | 'web-maps' | 'remote-sensing' | 'web-platforms' | 'mobile-gis' | 'consulting'
+export type ServiceSlug = 'digital-twin' | 'utility-network' | 'gis-apps' | 'geoai' | 'spatial-ux' | 'esri-consulting' | 'gis-deployment'
 
 export type ServiceDeliverable = { title: Localized; text: Localized }
 

@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom'
 import { useTheme } from 'next-themes'
 import { ArrowUpRight, Check, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
 import { Logo } from './Logo'
+import { useTrackPageViews } from './BackLink'
 import { switchThemeAnimated } from '@/lib/theme'
 import { navSlugs, services, tx, ui } from '@/data/site'
 import { isNavSlugVisible } from '@/lib/features'
@@ -23,6 +24,7 @@ export function Header({locale}:{locale:Locale}){
  const langRef=useRef<HTMLDivElement>(null)
  const {setTheme,resolvedTheme}=useTheme()
  const pathname=usePathname()
+ useTrackPageViews(pathname)
  const router=useRouter()
  const activeLocale=(pathname.split('/')[1] as Locale)||locale
  const t=ui[activeLocale]
@@ -133,7 +135,7 @@ export function Header({locale}:{locale:Locale}){
    <div className={'mega-menu '+(mega?'show':'')} onMouseEnter={()=>setMega('services')}>
     <div className="mega-panel">
      <div className="mega-intro"><span>GEODATA / SERVICES</span><h3>{t.nav[2]}</h3><Link href={`/${activeLocale}/services`}>{t.view}<ArrowUpRight/></Link></div>
-     <div className="mega-links">{services.slice(0,6).map((item,i)=><Link href={`/${activeLocale}/services/${item.slug}`} key={item.slug}><small>0{i+1}</small><span>{tx(item.title,activeLocale)}</span><ArrowUpRight/></Link>)}</div>
+     <div className="mega-links">{services.map((item,i)=><Link href={`/${activeLocale}/services/${item.slug}`} key={item.slug}><small>0{i+1}</small><span>{tx(item.title,activeLocale)}</span><ArrowUpRight/></Link>)}</div>
     </div>
    </div>
   </header>

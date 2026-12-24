@@ -4,16 +4,16 @@ const BASE = (process.env.BASE || 'http://localhost:3000').replace(/\/+$/, '');
 const EXPECTED_SITE = (process.env.EXPECTED_SITE || 'https://geoaidata.uz').replace(/\/+$/, '');
 const GROUPS = ['robots', 'sitemap', 'meta', 'jsonld', 'og'];
 const LOCALES = ['uz', 'ru', 'en'];
-const SERVICE_SLUGS = ['gis-systems', 'arcgis', 'geoportals', 'web-maps', 'remote-sensing', 'web-platforms', 'mobile-gis', 'consulting'];
+const SERVICE_SLUGS = ['digital-twin', 'utility-network', 'gis-apps', 'geoai', 'spatial-ux', 'esri-consulting', 'gis-deployment'];
 const PATHS = ['', 'about', 'services', 'projects', 'technologies', 'contact', 'privacy-policy', 'terms', 'projects/space-water-monitoring', ...SERVICE_SLUGS.map((s) => `services/${s}`)];
-const MIN_SITEMAP_LOCS = 54; // 8 pages + 8 services per locale, plus projects (careers hidden)
-const SERVICE_PAGE = '/uz/services/geoportals';
+const MIN_SITEMAP_LOCS = 51; // 8 pages + 7 services per locale, plus projects (careers hidden)
+const SERVICE_PAGE = '/uz/services/utility-network';
 const MIN_FAQ_ITEMS = 3;
 const DESC_MIN = 50;
 const DESC_MAX = 180;
 const LASTMOD_DELAY_MS = 1100;
 const FORBIDDEN = 'geoldatatech';
-const JSONLD_PAGES = ['/uz', '/ru', '/en', '/uz/projects/space-water-monitoring', '/uz/services/geoportals'];
+const JSONLD_PAGES = ['/uz', '/ru', '/en', '/uz/projects/space-water-monitoring', '/uz/services/utility-network'];
 const PROJECT_PAGE = '/uz/projects/space-water-monitoring';
 const BREADCRUMB_ITEMS = 3;
 
@@ -94,7 +94,7 @@ async function checkSitemap() {
   const list = locs(r.body);
   for (const loc of list) check(loc.startsWith(EXPECTED_SITE), 'sitemap', url, `loc not on ${EXPECTED_SITE}: ${loc}`);
   check(list.length >= MIN_SITEMAP_LOCS, 'sitemap', url, `only ${list.length} locs`);
-  for (const want of ['/uz', '/ru/services', '/en/contact', '/ru/services/geoportals']) {
+  for (const want of ['/uz', '/ru/services', '/en/contact', '/ru/services/gis-apps']) {
     check(list.includes(EXPECTED_SITE + want), 'sitemap', url, `missing loc ${EXPECTED_SITE + want}`);
   }
   check(r.body.includes('hreflang="ru"'), 'sitemap', url, 'missing hreflang="ru"');

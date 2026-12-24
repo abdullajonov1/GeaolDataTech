@@ -79,13 +79,6 @@
   border-radius: 18px;
 }
 
-.credit {
-  display: block;
-  margin-top: 12px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
 .deliverables {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -264,4 +257,73 @@
 .detail :global(.faq-section details p) {
   font-size: 16px;
   line-height: 1.65;
+}
+
+/* Back button, sitting on the dark hero just under the floating header */
+.detail {
+  position: relative;
+}
+
+.back {
+  position: absolute;
+  z-index: 5;
+  top: 116px;
+  left: max(40px, calc((100vw - 1400px) / 2));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  background: rgba(6, 17, 29, 0.55);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.back svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s;
+}
+
+.back:hover {
+  border-color: var(--cyan);
+  background: rgba(0, 200, 255, 0.12);
+}
+
+.back:hover svg {
+  transform: translateX(-3px);
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .back {
+    left: 24px;
+  }
+}
+
+@media (max-width: 850px) {
+  .back {
+    top: 84px;
+    left: 16px;
+    min-height: 40px;
+  }
+
+  .detail :global(.page-hero) {
+    padding-top: 148px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back,
+  .back svg {
+    transition: none;
+  }
 }

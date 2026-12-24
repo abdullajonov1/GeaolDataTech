@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next'
 import { CAREERS_ENABLED } from './src/lib/features'
+import { legacyServiceRedirects } from './src/data/service-pages/legacy'
 
 const nextConfig: NextConfig = {
   images: { formats: ['image/avif', 'image/webp'] },
@@ -18,8 +19,14 @@ const nextConfig: NextConfig = {
       { source: '/:locale(uz|ru|en)/careers', destination: '/:locale', permanent: false },
       { source: '/:locale(uz|ru|en)/careers/:path*', destination: '/:locale', permanent: false },
     ]
+    const retiredServices = Object.entries(legacyServiceRedirects).map(([from, to]) => ({
+      source: `/:locale(uz|ru|en)/services/${from}`,
+      destination: `/:locale/services/${to}`,
+      permanent: true,
+    }))
     return [
       ...careersHidden,
+      ...retiredServices,
       { source: '/', destination: '/uz', permanent: false },
       ...pages.map((page) => ({
         source: `/${page}`,

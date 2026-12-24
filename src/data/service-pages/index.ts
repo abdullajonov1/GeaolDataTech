@@ -1,23 +1,21 @@
 import { services } from '@/data/site'
-import { arcgisPage } from './arcgis'
-import { consultingPage } from './consulting'
-import { geoportalsPage } from './geoportals'
-import { gisSystemsPage } from './gis-systems'
-import { mobileGisPage } from './mobile-gis'
-import { remoteSensingPage } from './remote-sensing'
+import { digitalTwinPage } from './digital-twin'
+import { esriConsultingPage } from './esri-consulting'
+import { geoaiPage } from './geoai'
+import { gisAppsPage } from './gis-apps'
+import { gisDeploymentPage } from './gis-deployment'
+import { spatialUxPage } from './spatial-ux'
 import type { ServicePage, ServiceSlug } from './types'
-import { webMapsPage } from './web-maps'
-import { webPlatformsPage } from './web-platforms'
+import { utilityNetworkPage } from './utility-network'
 
 export const servicePages: Record<ServiceSlug, ServicePage> = {
-  'gis-systems': gisSystemsPage,
-  arcgis: arcgisPage,
-  geoportals: geoportalsPage,
-  'web-maps': webMapsPage,
-  'remote-sensing': remoteSensingPage,
-  'web-platforms': webPlatformsPage,
-  'mobile-gis': mobileGisPage,
-  consulting: consultingPage,
+  'digital-twin': digitalTwinPage,
+  'utility-network': utilityNetworkPage,
+  'gis-apps': gisAppsPage,
+  geoai: geoaiPage,
+  'spatial-ux': spatialUxPage,
+  'esri-consulting': esriConsultingPage,
+  'gis-deployment': gisDeploymentPage,
 }
 
 export const serviceSlugs = services.map((s) => s.slug) as ServiceSlug[]

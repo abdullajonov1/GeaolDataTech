@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BackLink } from '@/components/BackLink'
 import { Reveal } from '@/components/Effects'
 import { InteriorCTA, PageHero } from '@/components/PageShell'
 import { services, tx, ui, type Localized } from '@/data/site'
@@ -9,13 +10,6 @@ import styles from './ServiceDetail.module.css'
 type Service = (typeof services)[number]
 
 const L3 = (uz: string, ru: string, en: string): Localized => ({ uz, ru, en })
-
-const CREDITS: Record<string, string> = {
-  'gis-systems': 'ArcGIS Map Viewer',
-  arcgis: 'ArcGIS Map Viewer',
-  geoportals: '© OpenStreetMap',
-  'web-maps': '© OpenStreetMap',
-}
 
 const COPY = {
   eyebrow: L3('XIZMATLAR', 'УСЛУГИ', 'SERVICES'),
@@ -49,7 +43,6 @@ const STEPS: Record<Locale, readonly (readonly [string, string])[]> = {
 }
 
 const imageSrc = (slug: string) => `/images/services/${slug}.jpg?v=3`
-const imagePosition = (slug: string) => (slug === 'arcgis' ? { objectPosition: '82% center' } : undefined)
 
 export function ServiceDetail({
   locale,
@@ -63,13 +56,15 @@ export function ServiceDetail({
   index: number
 }) {
   const title = tx(service.title, locale)
-  const credit = CREDITS[service.slug]
   const related = page.related
     .map((slug) => services.find((s) => s.slug === slug))
     .filter((s): s is Service => Boolean(s))
 
   return (
     <div className={styles.detail}>
+      <BackLink href={`/${locale}/services`} className={styles.back}>
+        {ui[locale].back}
+      </BackLink>
       <PageHero
         locale={locale}
         index={`02.${index + 1}`}
@@ -106,9 +101,7 @@ export function ServiceDetail({
                 alt={title}
                 width={1200}
                 height={900}
-                style={imagePosition(service.slug)}
               />
-              {credit ? <span className={styles.credit}>{credit}</span> : null}
             </Reveal>
           </div>
         </div>
@@ -174,7 +167,6 @@ export function ServiceDetail({
                       width={1200}
                       height={675}
                       loading="lazy"
-                      style={imagePosition(r.slug)}
                     />
                   </span>
                   <h3>{tx(r.title, locale)}</h3>

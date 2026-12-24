@@ -1,17 +1,28 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { addInbox } from '@/lib/admin-store'
+import { BRIEF_IDS, briefLines, hasBrief } from '@/data/solution-builder'
 
 export const runtime = 'nodejs'
+
+const briefSchema = z.object({
+  tasks: z.array(z.enum(BRIEF_IDS.tasks)).max(BRIEF_IDS.tasks.length).default([]),
+  solutions: z.array(z.enum(BRIEF_IDS.solutions)).max(BRIEF_IDS.solutions.length).default([]),
+  scale: z.enum(BRIEF_IDS.scale).optional(),
+  users: z.enum(BRIEF_IDS.users).optional(),
+  timeline: z.enum(BRIEF_IDS.timeline).optional(),
+  systems: z.array(z.enum(BRIEF_IDS.systems)).max(BRIEF_IDS.systems.length).default([]),
+})
 
 const schema = z.object({
   name: z.string().min(2),
   company: z.string().optional(),
   email: z.string().email(),
   phone: z.string().min(7),
-  message: z.string().min(5),
+  message: z.string().max(5000).default(''),
   locale: z.string().optional(),
-})
+  brief: briefSchema.optional(),
+}).refine(d => d.message.trim().length >= 5 || (d.brief?.tasks.length ?? 0) > 0, { path: ['message'] })
 
 function escapeHtml(value: string) {
   return value
@@ -38,13 +49,16 @@ export async function POST(request: Request) {
 
   const data = parsed.data
   const company = data.company?.trim()
+  const brief = hasBrief(data.brief) ? { ...data.brief, tasks: [...new Set(data.brief.tasks)], solutions: [...new Set(data.brief.solutions)], systems: [...new Set(data.brief.systems)] } : undefined
+  const message = data.message.trim()
   await addInbox({
     name: data.name,
     company: company || '',
     email: data.email,
     phone: data.phone,
-    message: data.message,
+    message,
     locale: data.locale || 'uz',
+    ...(brief ? { brief } : {}),
   })
 
   if (!token || !chatId) {
@@ -58,9 +72,8 @@ export async function POST(request: Request) {
     company ? `<b>Kompaniya:</b> ${escapeHtml(company)}` : null,
     `<b>Email:</b> ${escapeHtml(data.email)}`,
     `<b>Telefon:</b> ${escapeHtml(data.phone)}`,
-    '',
-    `<b>Xabar:</b>`,
-    escapeHtml(data.message),
+    ...(brief ? ['', '<b>Loyiha brifi</b>', ...briefLines(brief, 'uz').map(([k, v]) => `<b>${escapeHtml(k)}:</b> ${escapeHtml(v)}`)] : []),
+    ...(message ? ['', `<b>Xabar:</b>`, escapeHtml(message)] : []),
   ]
     .filter(Boolean)
     .join('\n')

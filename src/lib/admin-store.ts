@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, stat, unlink, writeFile } from 'node:fs/promi
 import path from 'node:path'
 import { jobs as seedJobs, type Localized } from '@/data/site'
 import { storyId } from '@/lib/story'
+import type { Brief } from '@/data/solution-builder'
 
 const root = () => process.env.PROJECTS_DATA_DIR || path.join(process.cwd(), 'storage')
 const inboxFile = () => path.join(root(), 'inbox.json')
@@ -50,6 +51,7 @@ export type InboxMessage = {
   phone: string
   message: string
   locale: string
+  brief?: Brief
 }
 
 export type JobApplication = {

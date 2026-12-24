@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { InboxMessage, JobApplication, MediaFile, StoredJob } from '@/lib/admin-store'
 import { blankStory, type StoryProject } from '@/lib/story'
+import { briefLines } from '@/data/solution-builder'
 import { AdminPasswordField } from './AdminPasswordField'
 
 type Tab = 'home' | 'stories' | 'inbox' | 'apps' | 'jobs' | 'media'
@@ -228,8 +229,9 @@ export function AdminPanel() {
     {tab === 'inbox' && <div className="admin-list">{inbox.length === 0 && <p className="admin-note">Hozircha xabar yo‘q.</p>}{inbox.map(item => <article className={item.read ? 'admin-row' : 'admin-row is-new'} key={item.id}>
       <div className="admin-row-info">
         <b>{item.name}{item.company ? ` · ${item.company}` : ''}</b>
-        <small>{when(item.at)} · {item.email} · {item.phone}</small>
-        {(openId === item.id) && <p className="admin-body">{item.message}</p>}
+        <small>{when(item.at)} · {item.email} · {item.phone}{item.brief ? ' · Brif' : ''}</small>
+        {(openId === item.id) && item.brief && <dl className="admin-brief">{briefLines(item.brief, 'uz').map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+        {(openId === item.id) && item.message && <p className="admin-body">{item.message}</p>}
       </div>
       <div className="admin-row-tools">
         <button type="button" className="ghost" onClick={() => setOpenId(openId === item.id ? '' : item.id)}>{openId === item.id ? 'Yopish' : 'O‘qish'}</button>

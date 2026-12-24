@@ -1294,3 +1294,112 @@ html:not([data-theme=dark]) .hero-grid,
 
 .service-offer h2 a{color:inherit;text-decoration:none}.service-offer h2 a:hover{color:var(--cyan)}.service-offer-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:16px;color:var(--cyan);font-weight:600;text-decoration:none}.service-offer-link:hover{text-decoration:underline;text-underline-offset:4px}.service-offer-link:focus-visible,.service-offer h2 a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
 [data-theme=light] .service-offer-link{color:#006a8f}[data-theme=light] .service-offer h2 a:hover{color:#006a8f}
+
+/* Project brief builder (contact page) */
+.contact-form.brief-form{grid-template-columns:minmax(0,1fr) !important;gap:28px}
+.contact-form.brief-form>.full{grid-column:1/-1}
+.brief-form label>span{font-family:"DM Mono",Manrope,monospace}
+.brief-form button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+.plate polygon{transition:fill .45s ease,stroke .45s ease}
+.plate .top{stroke-width:1.2;stroke-linejoin:round}
+.plate .side{stroke:none}
+.plate.todo .top{fill:transparent;stroke:var(--line);stroke-dasharray:3 3}
+.plate.todo .side{fill:transparent}
+.plate.current .top{fill:color-mix(in srgb,var(--cyan) 22%,var(--surface));stroke:var(--cyan)}
+.plate.current .side{fill:color-mix(in srgb,var(--cyan) 45%,var(--surface))}
+.plate.current .side.dark{fill:color-mix(in srgb,var(--cyan) 70%,var(--surface))}
+.plate.done .top{fill:color-mix(in srgb,var(--green) 20%,var(--surface));stroke:var(--green)}
+.plate.done .side{fill:color-mix(in srgb,var(--green) 40%,var(--surface))}
+.plate.done .side.dark{fill:color-mix(in srgb,var(--green) 62%,var(--surface))}
+
+.brief-panel{display:grid;gap:24px}
+@media(prefers-reduced-motion:no-preference){.brief-panel{animation:briefIn .3s ease}}
+@media(prefers-reduced-motion:reduce){.plate polygon,.brief-option,.brief-segment button{transition:none}}
+@keyframes briefIn{from{opacity:0}to{opacity:1}}
+.brief-head h3{margin:0;font:500 clamp(24px,2.2vw,32px)/1.15 "Space Grotesk",Manrope,Arial,sans-serif;color:var(--ink);outline:none}
+.brief-head p{max-width:60ch;margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+
+/* progress: a small layer-stack icon that fills up, steps in one row */
+.brief-stack{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brief-stack svg{display:block;overflow:visible}
+.brief-stack ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.brief-stack li button{width:100%;min-height:46px;display:grid;align-content:center;gap:2px;padding:4px 10px;border:0;background:transparent;color:var(--muted);text-align:left;transition:background-color .2s,color .2s}
+.brief-stack li button>span{display:flex;align-items:baseline;gap:7px;font-size:15px;white-space:nowrap}
+.brief-stack li button b{font-weight:inherit}
+.brief-stack li button small{font:12px "DM Mono",Manrope,monospace}
+.brief-stack li button em{overflow:hidden;color:var(--muted);font-size:12px;font-style:normal;font-weight:400;white-space:nowrap;text-overflow:ellipsis}
+.brief-stack li button.done{color:var(--ink)}
+.brief-stack li button.done small{color:var(--green)}
+.brief-stack li button.current{background:color-mix(in srgb,var(--cyan) 9%,transparent);color:var(--ink)}
+.brief-stack li button.current>span{font-weight:600}
+.brief-stack li button.current small{color:var(--cyan)}
+.brief-stack li button:not(:disabled):not(.current):hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.brief-stack li button:disabled{opacity:.6;cursor:default}
+/* options read like a layer list: rows, hairlines, a checkbox */
+.brief-section{display:grid;gap:8px}
+.brief-section h4{margin:0;color:var(--muted);font-size:14px;font-weight:600}
+.brief-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;border-top:1px solid var(--line)}
+.brief-option{display:grid;grid-template-columns:20px minmax(0,1fr);align-content:start;column-gap:14px;row-gap:4px;padding:16px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0 !important;background:transparent;color:var(--ink);text-align:left;transition:background-color .2s}
+.brief-option>i{grid-row:1/3;width:20px;height:20px;margin-top:1px;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--ink) 28%,var(--line));border-radius:5px;color:#fff;transition:background-color .2s,border-color .2s}
+.brief-option>i svg{width:14px;height:14px}
+.brief-option strong{font:600 16px/1.3 "Space Grotesk",Manrope,Arial,sans-serif}
+.brief-option>span{grid-column:2;color:var(--muted);font-size:14px;line-height:1.45}
+.brief-option:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.brief-option.on{background:color-mix(in srgb,var(--cyan) 8%,transparent)}
+.brief-option.on>i{border-color:var(--cyan);background:var(--cyan)}
+.brief-form .brief-option:focus-visible,.brief-form .brief-segment button:focus-visible{outline-offset:-2px}
+
+.brief-group{margin:0;padding:0;border:0}
+.brief-group legend{margin-bottom:10px;padding:0;color:var(--muted);font:15px "DM Mono",Manrope,monospace}
+/* single choice: connected segments */
+.brief-segment{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--line);border-radius:8px;background:var(--line);overflow:hidden}
+.brief-segment button{min-height:46px;padding:8px 10px;border:0;border-radius:0 !important;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.25;transition:background-color .2s}
+.brief-segment button:hover{background:color-mix(in srgb,var(--cyan) 6%,var(--surface))}
+.brief-segment button.on{background:color-mix(in srgb,var(--cyan) 16%,var(--surface));font-weight:600;box-shadow:inset 0 -2px 0 var(--cyan)}
+/* multiple choice: chips */
+.brief-chips{display:flex;flex-wrap:wrap;gap:8px}
+.brief-chip{min-height:42px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border:1px solid var(--line);border-radius:999px !important;background:transparent;color:var(--ink);font-size:14px;transition:border-color .2s,background-color .2s}
+.brief-chip:hover{border-color:color-mix(in srgb,var(--cyan) 60%,var(--line))}
+.brief-chip.on{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,transparent)}
+.brief-chip svg{width:14px;height:14px;color:var(--cyan)}
+
+.brief-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brief-next{min-width:200px;padding:0 28px}
+.brief-next:disabled{opacity:.45;cursor:not-allowed}
+.brief-back{min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--muted);font-size:15px}
+.brief-back:hover{color:var(--ink)}
+.brief-link{min-height:44px;padding:0;border:0;background:transparent;color:var(--hero-accent);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.brief-start{justify-self:start}
+/* selection summary: one line, expands on demand */
+.brief-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 16px;padding:4px 14px 4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.brief-summary details{min-width:0}
+.brief-summary summary{min-height:40px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.brief-summary summary::-webkit-details-marker{display:none}
+.brief-summary summary svg{flex:none;width:16px;height:16px;color:var(--muted);transition:transform .2s}
+.brief-summary details[open] summary svg{transform:rotate(180deg)}
+.brief-summary summary b{flex:none;color:var(--ink);font-size:14px;font-weight:600}
+.brief-summary summary span{min-width:0;overflow:hidden;color:var(--muted);font-size:14px;white-space:nowrap;text-overflow:ellipsis}
+.brief-summary details[open] summary span{visibility:hidden}
+.brief-summary dl{display:grid;gap:6px;margin:0 0 10px;padding-left:24px}
+.brief-summary dl>div{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:12px}
+.brief-summary dt{color:var(--muted);font-size:13px}
+.brief-summary dd{margin:0;color:var(--ink);font-size:14px;line-height:1.45}
+.brief-summary>.brief-link{min-height:40px;font-size:14px}
+.brief-summary summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.brief-fields{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.brief-fields .full{grid-column:1/-1}
+@media(max-width:800px){.brief-fields{grid-template-columns:1fr}.brief-fields .full{grid-column:1}}
+@media(max-width:640px){
+ .brief-stack{gap:10px}
+ .brief-stack ol{grid-template-columns:repeat(4,auto);justify-content:start;gap:2px}
+ .brief-stack li button{min-width:44px;padding:4px 8px}
+ .brief-stack li button>span{font-size:14px;gap:6px}
+ .brief-stack li button:not(.current) b{display:none}
+ .brief-stack li button em{display:none}
+ .brief-summary dl{padding-left:0}
+ .brief-summary dl>div{grid-template-columns:1fr;gap:2px}
+ .brief-options{grid-template-columns:1fr}
+ .brief-segment{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brief-next{flex:1}
+}

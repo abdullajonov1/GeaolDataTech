@@ -28,3 +28,6 @@ next-env.d.ts
 # system
 .DS_Store
 Thumbs.db
+
+# MapLibre worker files, copied from node_modules before dev/build
+/public/vendor/maplibre

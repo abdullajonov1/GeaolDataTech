@@ -42,7 +42,7 @@ const STEPS: Record<Locale, readonly (readonly [string, string])[]> = {
   ],
 }
 
-const imageSrc = (slug: string) => `/images/services/${slug}.jpg?v=3`
+const imageSrc = (slug: string) => `/images/services/${slug}.jpg?v=4`
 
 export function ServiceDetail({
   locale,
